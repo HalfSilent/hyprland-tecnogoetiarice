@@ -1,0 +1,37 @@
+;; ZODIACVM WIDGET v1.0 — Posições Planetárias
+;; Posição: bottom-left absoluto | x=16 y=704 (1920×1080)
+
+(defpoll zodiac_data :interval "3600s" "python3 ~/.config/eww/scripts/planets.py 2>/dev/null || echo 'N/A'")
+
+(defwidget zodiac []
+  (box
+    :orientation "vertical"
+    :class "portal-container zodiac"
+    :space-evenly false
+
+    ;; Header
+    (box :orientation "horizontal" :class "portal-header" :halign "center" "◆")
+    (label :class "portal-title zodiac" :text "◆  ZODIACVM · PLANETAE  ◆")
+    (box :orientation "horizontal" :class "portal-header" :halign "center" "◆")
+
+    ;; Dados planetários
+    (box
+      :orientation "vertical"
+      :class "zodiac-content"
+      :vexpand true
+      :valign "start"
+      (label :class "zodiac-text" :text zodiac_data))
+
+    ;; Footer
+    (box :orientation "horizontal" :class "portal-footer" :halign "center" "◆")))
+
+;; BOTTOM-LEFT: Coordenadas absolutas desde top-left
+(defwindow zodiac-portal
+  :monitor 0
+  :geometry (geometry :x "10px" :y "580px" :width "520px" :height "200px")
+  :anchor "top left"
+  :stacking "bg"
+  :focusable false
+  :namespace "eww"
+  :exclusive false
+  (zodiac))

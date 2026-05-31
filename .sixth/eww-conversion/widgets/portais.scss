@@ -1,0 +1,295 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ◆ EWW PORTAIS GOÉTICOS — Estilos Tecno-Goetia ◆
+   Paleta: #0a0508 (fundo), #9b59b6 (violeta), #ff3333 (carmesim),
+           #ffcc00 (âmbar), #00ffff (ciano), #c2c0c2 (névoa)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+* { all: unset; }
+
+/* Container principal do portal */
+.portal-container {
+  background-color: rgba(13, 6, 12, 0.92);
+  border: 2px solid #9b59b6;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: "VictorMono Nerd Font", monospace;
+}
+
+.portal-container.lunarium {
+  background-color: rgba(10, 5, 8, 0.93);
+  border: 1px solid #ff9f5a;
+  padding: 8px;
+}
+
+.portal-container.temporal {
+  background-color: rgba(10, 5, 8, 0.92);
+  border: 2px solid #cc66ff;
+  padding: 10px;
+}
+
+.portal-container.systema {
+  background-color: rgba(13, 6, 12, 0.90);
+  border: 2px solid #ffd700;
+  padding: 8px;
+}
+
+/* Headers */
+.portal-header {
+  color: #c4545a;
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.portal-header-dual {
+  color: #9b59b6;
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+.portal-divider {
+  color: #c4545a;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.portal-footer {
+  color: #c4545a;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Títulos */
+.portal-title {
+  color: #c4545a;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  margin: 4px 0;
+}
+
+.portal-title.lunarium {
+  color: #a855f7;
+  font-size: 14px;
+}
+
+.portal-title.temporal {
+  color: #cc66ff;
+  font-size: 14px;
+}
+
+.portal-title.systema {
+  color: #ffd700;
+  font-size: 13px;
+}
+
+.portal-subtitle {
+  color: #9e7d9e;
+  font-size: 9px;
+  text-align: center;
+  margin: 2px 0;
+}
+
+.portal-subtitle.lunarium {
+  color: #a89f9f;
+}
+
+.portal-subtitle.temporal {
+  color: #c2c0c2;
+}
+
+/* Seções */
+.section-title {
+  color: #9b59b6;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  margin: 6px 0;
+}
+
+/* Imagem do Sigilo */
+.sigil-image-container {
+  margin: 8px 0;
+}
+
+/* Info de Rede */
+.net-column {
+  padding: 0 10px;
+}
+
+.net-row {
+  margin: 2px 0;
+}
+
+.net-icon {
+  font-size: 12px;
+  margin-right: 8px;
+  min-width: 16px;
+}
+
+.net-icon.up {
+  color: #4b9fd5;
+}
+
+.net-icon.down {
+  color: #4b9fd5;
+}
+
+.net-value {
+  color: #c2c0c2;
+  font-size: 10px;
+  font-family: "VictorMono Nerd Font", monospace;
+}
+
+/* Info de Disco */
+.disk-column {
+  padding: 0 10px;
+}
+
+.disk-row {
+  margin: 2px 0;
+}
+
+.disk-label {
+  color: #4b9fd5;
+  font-size: 10px;
+  min-width: 50px;
+}
+
+.disk-value {
+  color: #c2c0c2;
+  font-size: 10px;
+  font-family: "VictorMono Nerd Font", monospace;
+}
+
+/* Lunarium */
+.moon-image-container {
+  margin: 8px 0;
+}
+
+.moon-phase {
+  color: #4fc3f7;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.moon-age {
+  color: #a89f9f;
+  font-size: 10px;
+  text-align: center;
+}
+
+.moon-illum {
+  color: #ff9f5a;
+  font-size: 10px;
+  text-align: center;
+}
+
+.moon-demon {
+  color: #ff9f5a;
+  font-size: 11px;
+  text-align: center;
+}
+
+.moon-rank {
+  color: #a89f9f;
+  font-size: 9px;
+  text-align: center;
+}
+
+.moon-power {
+  color: #fbbf24;
+  font-size: 10px;
+  text-align: center;
+}
+
+.moon-deities {
+  color: #a89f9f;
+  font-size: 9px;
+  text-align: center;
+}
+
+.moon-element {
+  color: #a89f9f;
+  font-size: 10px;
+  text-align: center;
+}
+
+.moon-metal {
+  color: #fbbf24;
+  font-size: 9px;
+  text-align: center;
+}
+
+.moon-crystals {
+  color: #a89f9f;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* Temporal */
+.calendar-container {
+  margin: 8px 0;
+}
+
+.weather-location {
+  color: #ffcc00;
+  font-size: 11px;
+  text-align: center;
+}
+
+.weather-desc {
+  color: #c2c0c2;
+  font-size: 10px;
+  text-align: center;
+}
+
+.weather-temp {
+  color: #66ccff;
+  font-size: 10px;
+  text-align: center;
+}
+
+.weather-details {
+  color: #9b59b6;
+  font-size: 9px;
+  text-align: center;
+}
+
+.hour-now {
+  color: #ff3333;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.hour-label {
+  color: #c2c0c2;
+  font-size: 9px;
+  text-align: center;
+}
+
+.goetic-hour {
+  color: #ff9f5a;
+  font-size: 10px;
+  text-align: center;
+}
+
+.ritual-do {
+  color: #ffcc00;
+  font-size: 9px;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.ritual-avoid {
+  color: #ff6666;
+  font-size: 9px;
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* Systema */
+.solar-image-container {
+  margin: 8px 0;
+}

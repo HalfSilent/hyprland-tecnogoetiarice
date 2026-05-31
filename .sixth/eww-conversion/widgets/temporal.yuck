@@ -1,0 +1,60 @@
+;; TEMPORAL WIDGET — Calendário, Clima e Rituais
+
+(defpoll weather :interval "600s" "python3 ~/.config/conky/scripts/temporal-grimoire.py weather 2>/dev/null || echo '—'")
+(defpoll temp :interval "600s" "python3 ~/.config/conky/scripts/temporal-grimoire.py temp 2>/dev/null || echo '—'")
+(defpoll humidity :interval "600s" "python3 ~/.config/conky/scripts/temporal-grimoire.py humidity 2>/dev/null || echo '—'")
+(defpoll wind :interval "600s" "python3 ~/.config/conky/scripts/temporal-grimoire.py wind 2>/dev/null || echo '—'")
+(defpoll hour_now :interval "60s" "python3 ~/.config/conky/scripts/temporal-grimoire.py hour_now 2>/dev/null || echo '—'")
+(defpoll goetic_hour :interval "300s" "python3 ~/.config/conky/scripts/temporal-grimoire.py goetic_hour 2>/dev/null || echo '—'")
+(defpoll ritual_do :interval "300s" "python3 ~/.config/conky/scripts/temporal-grimoire.py ritual_do 2>/dev/null || echo '—'")
+(defpoll ritual_avoid :interval "300s" "python3 ~/.config/conky/scripts/temporal-grimoire.py ritual_avoid 2>/dev/null || echo '—'")
+
+(defwidget temporal []
+  (box
+    :orientation "vertical"
+    :class "portal-container temporal"
+    :space-evenly false
+    
+    ;; Header duplo
+    (box :orientation "horizontal" :class "portal-header-dual" :halign "center" "◆◆◆")
+    (label :class "portal-title temporal" :text "TEMPORARIS")
+    (label :class "portal-subtitle temporal" :text "GOETIA")
+    (box :orientation "horizontal" :class "portal-header-dual" :halign "center" "◆◆◆")
+    
+    ;; Calendário
+    (box :orientation "vertical" :class "calendar-container" :vexpand false
+      (image :path "/tmp/goetia_calendar.png" :image-width 360 :image-height 175))
+    
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+    
+    ;; Clima
+    (label :class "section-title" :text "◆ CLIMA ET CAELVM ◆")
+    (label :class "weather-location" :text "Salvador, Bahia")
+    (label :class "weather-desc" :text weather)
+    (label :class "weather-temp" :text temp)
+    (label :class "weather-details" :text "${humidity} | ${wind}")
+    
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+    
+    ;; Hora Planetária
+    (label :class "section-title" :text "◆ HORAE PLANETARIAE ◆")
+    (label :class "hour-now" :text hour_now)
+    (label :class "hour-label" :text "[hora vigente]")
+    (label :class "goetic-hour" :text "Goetia: ${goetic_hour}")
+    
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+    
+    ;; Ritual
+    (label :class "section-title" :text "◆ RITVALE RECOMMENDATVM ◆")
+    (label :class "ritual-do" :text ritual_do)
+    (label :class "ritual-avoid" :text ritual_avoid)
+    
+    (box :orientation "horizontal" :class "portal-footer" :halign "center" "◆")))
+
+(defwindow temporal-portal
+  :monitor 0
+  :geometry (geometry :x "16px" :y "-16px" :width "400px" :height "520px")
+  :stacking "bg"
+  :focusable false
+  :exclusive false
+  (temporal))

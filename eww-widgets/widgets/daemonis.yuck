@@ -1,0 +1,166 @@
+;; DAEMONIS WIDGET v7.5 — Central Goética de Monitoramento
+;; Posição: top-left | x=10 y=40 (1920×1080)
+
+(defpoll sigil-img :interval "10s" "~/.config/eww/scripts/sigil-update.sh")
+(defpoll net-data :interval "2s" :initial '{"up_speed":"0B","down_speed":"0B","up_total":"0B","down_total":"0B"}' "~/.config/eww/scripts/net-wlp5s0.sh")
+(defpoll disk-data :interval "10s" :initial '{"root_used":"—","root_size":"—","root_perc":0,"root_bar":"","home_used":"—","home_size":"—","home_perc":0,"home_bar":"","dados_used":"—","dados_size":"—","dados_perc":0,"dados_bar":"","total_used":"—","total_size":"—"}' "~/.config/eww/scripts/disk-usage.sh")
+(defpoll top_cpu :interval "5s" "bash ~/.config/eww/scripts/top-processes.sh cpu 2>/dev/null || echo '—'")
+(defpoll top_mem :interval "5s" "bash ~/.config/eww/scripts/top-processes.sh mem 2>/dev/null || echo '—'")
+(defpoll gpu_info :interval "5s" "bash ~/.config/eww/scripts/top-processes.sh gpu 2>/dev/null || echo '—'")
+(defpoll stats :interval "3s" :initial '{}' "bash ~/.config/eww/scripts/system-stats.sh 2>/dev/null || echo '{}'")
+(defpoll spark_cpu :interval "3s" "bash ~/.config/eww/scripts/sparkline.sh cpu 2>/dev/null || echo ''")
+(defpoll spark_net_up :interval "3s" "bash ~/.config/eww/scripts/sparkline.sh net_up 2>/dev/null || echo ''")
+(defpoll spark_net_down :interval "3s" "bash ~/.config/eww/scripts/sparkline.sh net_down 2>/dev/null || echo ''")
+(defpoll hora_plan :interval "60s" "bash ~/.config/eww/scripts/hora-planetaria.sh 2>/dev/null || echo '—'")
+(defpoll data_lat :interval "60s" "bash ~/.config/eww/scripts/latin-date.sh 2>/dev/null || echo '—'")
+(defpoll moon_phase :interval "300s" "python3 ~/.config/eww/scripts/lunar-grimoire.py phase_name 2>/dev/null || echo '—'")
+(defpoll moon_demon :interval "300s" "python3 ~/.config/eww/scripts/lunar-grimoire.py demon 2>/dev/null || echo '—'")
+(defpoll solar_info :interval "300s" "bash ~/.config/eww/scripts/solar-info.sh 2>/dev/null || echo '—'")
+(defpoll ritual_do :interval "300s" "python3 ~/.config/eww/scripts/temporal-grimoire.py ritual_do 2>/dev/null || echo '—'")
+
+(defwidget daemonis []
+  (box
+    :class "daemonis-container"
+    :orientation "v"
+    :space-evenly false
+
+    ;; HEADER
+    (box :class "hr-row" :orientation "h" :space-evenly false
+      (label :class "hr-diamond" :text "◆")
+      (box :class "hr-line" :hexpand true)
+      (label :class "hr-diamond" :text "◆"))
+    (label :class "daemonis-title" :halign "center" :text "◆  INTERFACIES DAEMONIS  v7.5  ◆")
+    (label :class "daemonis-subtitle" :halign "center" :text data_lat)
+    (box :class "hr-row" :orientation "h" :space-evenly false
+      (label :class "hr-diamond" :text "◆")
+      (box :class "hr-line" :hexpand true)
+      (label :class "hr-diamond" :text "◆"))
+
+    ;; CORPO PRINCIPAL — 2 colunas
+    (box
+      :class "daemonis-body"
+      :orientation "h"
+      :space-evenly false
+
+      ;; COLUNA ESQUERDA — Goética
+      (box
+        :class "daemonis-left"
+        :orientation "v"
+        :space-evenly false
+
+        ;; Sigilo + Hora Planetária
+        (box :orientation "h" :space-evenly false :halign "center"
+          (image :path "${sigil-img}" :image-width 80 :image-height 100)
+          (box :orientation "v" :space-evenly false :valign "center"
+            (label :class "daemonis-planet" :text hora_plan)
+            (label :class "daemonis-moon" :text "${moon_phase}")
+            (label :class "daemonis-moon-sub" :text "${moon_demon}")))
+
+        ;; Signo Solar
+        (label :class "daemonis-solar" :halign "center" :text solar_info)
+
+        ;; Ritual
+        (box :class "hr-row" :orientation "h" :space-evenly false
+          (label :class "hr-diamond" :text "◆")
+          (box :class "hr-line" :hexpand true)
+          (label :class "hr-diamond" :text "◆"))
+        (label :class "daemonis-section-left" :halign "center" :text "◆ RITVALE ◆")
+        (label :class "daemonis-ritual" :halign "center" :text ritual_do))
+
+      ;; Separador
+      (box :class "daemonis-separator" :orientation "v")
+
+      ;; COLUNA DIREITA — Sistema
+      (box
+        :class "daemonis-right"
+        :orientation "v"
+        :space-evenly false
+
+        ;; CPU + MEM bars
+        (label :class "daemonis-section" :halign "center" :text "◆ SYSTEMA ◆")
+        (box :class "daemonis-bar-row" :orientation "h" :space-evenly false
+          (label :class "daemonis-bar-label" :text "CPU")
+          (label :class "daemonis-bar" :text "${stats.cpu}%  ${stats.cpu_temp}°C"))
+        (box :class "daemonis-bar-row" :orientation "h" :space-evenly false
+          (label :class "daemonis-bar-label" :text "RAM")
+          (label :class "daemonis-bar" :text "${stats.mem_pct}%  ${stats.mem_used}/${stats.mem_total}"))
+
+        ;; Temperaturas + Uptime + Load
+        (box :class "daemonis-temp-row" :orientation "h" :space-evenly false :halign "center"
+          (label :class "daemonis-temp" :text "GPU ${stats.gpu_temp}°C")
+          (label :class "daemonis-temp" :text "NVMe ${stats.nvme_temp}°C"))
+        (label :class "daemonis-uptime" :halign "center" :text "↑ ${stats.uptime}  ·  Load ${stats.load}")
+
+        ;; Sparkline CPU
+        (label :class "daemonis-spark" :halign "center" :text "${spark_cpu}")
+
+        ;; GPU
+        (label :class "daemonis-gpu" :halign "center" :text gpu_info)
+
+        ;; TOP CPU
+        (box :class "hr-row" :orientation "h" :space-evenly false
+          (label :class "hr-diamond" :text "◆")
+          (box :class "hr-line" :hexpand true)
+          (label :class "hr-diamond" :text "◆"))
+        (label :class "daemonis-section-cpu" :halign "center" :text "◆ PROCESSVS — CPU ◆")
+        (label :class "daemonis-processes" :halign "start" :text top_cpu)
+
+        ;; TOP MEM
+        (box :class "hr-row" :orientation "h" :space-evenly false
+          (label :class "hr-diamond" :text "◆")
+          (box :class "hr-line" :hexpand true)
+          (label :class "hr-diamond" :text "◆"))
+        (label :class "daemonis-section-mem" :halign "center" :text "◆ PROCESSVS — MEM ◆")
+        (label :class "daemonis-processes" :halign "start" :text top_mem)
+
+        ;; NET
+        (box :class "hr-row" :orientation "h" :space-evenly false
+          (label :class "hr-diamond" :text "◆")
+          (box :class "hr-line" :hexpand true)
+          (label :class "hr-diamond" :text "◆"))
+        (label :class "daemonis-section-net" :halign "center" :text "◆ NET — RETIS ◆")
+        (box :class "daemonis-net-row" :orientation "h" :space-evenly false :halign "center"
+          (label :class "daemonis-net-label" :text "↑ ${net-data.up_speed}")
+          (label :class "daemonis-net-total" :text "↑ ${net-data.up_total}"))
+        (box :class "daemonis-net-row" :orientation "h" :space-evenly false :halign "center"
+          (label :class "daemonis-net-label" :text "↓ ${net-data.down_speed}")
+          (label :class "daemonis-net-total" :text "↓ ${net-data.down_total}"))
+        (label :class "daemonis-spark-net" :halign "center" :text "${spark_net_up}")
+        (label :class "daemonis-spark-net" :halign "center" :text "${spark_net_down}")
+
+        ;; DISK
+        (box :class "hr-row" :orientation "h" :space-evenly false
+          (label :class "hr-diamond" :text "◆")
+          (box :class "hr-line" :hexpand true)
+          (label :class "hr-diamond" :text "◆"))
+        (label :class "daemonis-section-disk" :halign "center" :text "◆ DISCI ET PARTITIO ◆")
+        (box :class "daemonis-disk-row" :orientation "h" :space-evenly false
+          (label :class "daemonis-disk-mount" :text "/")
+          (label :class "daemonis-disk-val" :text "${disk-data.root_used} / ${disk-data.root_size}")
+          (label :class "daemonis-disk-bar" :text "${disk-data.root_bar}"))
+        (box :class "daemonis-disk-row" :orientation "h" :space-evenly false
+          (label :class "daemonis-disk-mount" :text "/home")
+          (label :class "daemonis-disk-val" :text "${disk-data.home_used} / ${disk-data.home_size}")
+          (label :class "daemonis-disk-bar" :text "${disk-data.home_bar}"))
+        (box :class "daemonis-disk-row" :orientation "h" :space-evenly false
+          (label :class "daemonis-disk-mount" :text "/dados")
+          (label :class "daemonis-disk-val" :text "${disk-data.dados_used} / ${disk-data.dados_size}")
+          (label :class "daemonis-disk-bar" :text "${disk-data.dados_bar}"))
+        (box :class "daemonis-disk-row" :orientation "h" :space-evenly false
+          (label :class "daemonis-disk-mount-total" :text "Total")
+          (label :class "daemonis-disk-val-total" :text "${disk-data.total_used} / ${disk-data.total_size}"))))
+
+    ;; FOOTER
+    (box :class "hr-row" :orientation "h" :space-evenly false
+      (label :class "hr-diamond" :text "◆")
+      (box :class "hr-line" :hexpand true)
+      (label :class "hr-diamond" :text "◆"))))
+
+(defwindow daemonis-portal
+  :monitor 0
+  :geometry (geometry :x "10px" :y "40px" :width "560px" :height "760px" :anchor "top left")
+  :stacking "bg"
+  :exclusive false
+  :focusable false
+  :namespace "eww"
+  (daemonis))

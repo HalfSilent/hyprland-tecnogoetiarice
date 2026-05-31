@@ -1,0 +1,25 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ◆ EWW STYLES — Tecno-Goetia Arcano Theme ◆
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Reset básico */
+* { all: unset; }
+
+/* Importar estilos dos portais */
+@import "widgets/portais.scss";
+
+/* Widget legado de relógio (manter) */
+.relogio-container {
+  background-color: #1a1a2e;
+  border: 2px solid #ff1a66;
+  border-radius: 10px;
+  min-width: 200px;
+  min-height: 60px;
+}
+
+.relogio-texto {
+  color: #ff1a66;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 24px;
+  font-weight: bold;
+}

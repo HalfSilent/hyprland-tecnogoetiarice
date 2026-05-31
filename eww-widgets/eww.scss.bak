@@ -1,0 +1,436 @@
+window {
+  background-color: transparent;
+}
+
+.portal-container {
+  background-color: rgba(13, 6, 12, 0.71);
+  border: 2px solid #9b59b6;
+  border-radius: 4px;
+  padding: 2px;
+  font-family: "VictorMono Nerd Font", monospace;
+}
+
+.goetia-container {
+  background-color: rgba(13, 6, 12, 0.71);
+  border: 2px solid #c4545a;
+  border-radius: 4px;
+  padding: 4px;
+  color: #c2c0c2;
+  font-family: "VictorMono Nerd Font", monospace;
+  font-size: 6pt;
+}
+
+.hr-row { margin: 2px 0; }
+.hr-diamond { color: #c4545a; }
+.hr-line { background-color: #c4545a; min-height: 1px; margin: 0 4px; }
+.body-box { margin: 4px 0; }
+.sigil-wrap { margin-right: 8px; }
+.info-panel { padding-top: 4px; }
+.section-titles { margin-bottom: 4px; }
+.sec-title { color: #c4545a; font-size: 9px; }
+.net-sec { min-width: 120px; }
+.data-row { margin-bottom: 1px; }
+.net-col { min-width: 120px; }
+.arrow-up { color: #4b9fd5; min-width: 20px; }
+.arrow-down { color: #4b9fd5; min-width: 20px; }
+.arrow-up-total { color: #c2c0c2; min-width: 20px; }
+.arrow-down-total { color: #c2c0c2; min-width: 20px; }
+.net-val { color: #c2c0c2; min-width: 80px; }
+.net-val-total { color: #c2c0c2; min-width: 80px; }
+.disk-col { min-width: 180px; }
+.disk-mount { color: #4b9fd5; min-width: 70px; }
+.disk-mount-total { color: #c2c0c2; min-width: 70px; }
+.disk-val { color: #c2c0c2; min-width: 90px; }
+.disk-val-total { color: #c2c0c2; min-width: 90px; }
+.bar-roman {
+  color: #c98a60;
+  font-family: "VictorMono Nerd Font", monospace;
+  font-size: 8px;
+  min-width: 90px;
+}
+
+.title-main {
+  color: #c4545a;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.title-sub {
+  color: #9e7d9e;
+  font-size: 7px;
+}
+
+.portal-container.lunarium {
+  background-color: rgba(10, 5, 8, 0.71);
+  border: 1px solid #ff9f5a;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.portal-title.lunarium {
+  color: #a855f7;
+  font-size: 11px;
+  font-weight: bold;
+  margin: 2px 0;
+}
+
+.portal-subtitle.lunarium {
+  color: #a89f9f;
+  font-size: 7px;
+  margin: 1px 0;
+}
+
+.moon-image-container { margin: 8px 0; }
+
+.moon-phase {
+  color: #4fc3f7;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.moon-age {
+  color: #a89f9f;
+  font-size: 10px;
+}
+
+.moon-illum {
+  color: #ff9f5a;
+  font-size: 10px;
+}
+
+.moon-demon {
+  color: #ff9f5a;
+  font-size: 9px;
+}
+
+.moon-rank {
+  color: #a89f9f;
+  font-size: 9px;
+}
+
+.moon-power {
+  color: #fbbf24;
+  font-size: 10px;
+}
+
+.moon-deities {
+  color: #a89f9f;
+  font-size: 9px;
+}
+
+.moon-element {
+  color: #a89f9f;
+  font-size: 10px;
+}
+
+.moon-metal {
+  color: #fbbf24;
+  font-size: 9px;
+}
+
+.moon-crystals {
+  color: #a89f9f;
+  font-size: 9px;
+}
+
+.portal-container.temporal {
+  background-color: rgba(10, 5, 8, 0.71);
+  border: 2px solid #cc66ff;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.temporal-header {
+  color: #ff5555;
+  font-size: 9px;
+  margin: 1px 0;
+}
+
+.temporal-title {
+  color: #ffcc00;
+  font-size: 11px;
+  font-weight: bold;
+  margin: 1px 0;
+}
+
+.temporal-subtitle {
+  color: #c2c0c2;
+  font-size: 8px;
+  margin: 1px 0;
+}
+
+.temporal-divider {
+  color: #ff5555;
+  font-size: 9px;
+  margin: 3px 0;
+}
+
+.temporal-footer {
+  color: #ff5555;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.data-extenso {
+  color: #ffcc00;
+  font-size: 9px;
+  font-weight: bold;
+  margin: 2px 0 4px 0;
+  font-family: "VictorMono Nerd Font", monospace;
+}
+
+.calendar-box {
+  margin: 3px 0;
+  padding: 2px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.section-title {
+  color: #cc66ff;
+  font-size: 8px;
+  font-weight: bold;
+  margin: 2px 0;
+}
+
+.weather-location {
+  color: #ffcc00;
+  font-size: 10px;
+}
+
+.weather-desc-icon {
+  color: #c2c0c2;
+  font-size: 10px;
+}
+
+.weather-temp-main {
+  color: #00ffff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.weather-details {
+  color: #66ccff;
+  font-size: 9px;
+}
+
+.hour-now {
+  color: #ff3333;
+  font-size: 11px;
+  font-weight: bold;
+  margin: 2px 0;
+}
+
+.hour-label {
+  color: #7a7a7a;
+  font-size: 8px;
+  font-style: italic;
+}
+
+.goetic-hour {
+  color: #ffcc00;
+  font-size: 10px;
+  margin: 4px 0;
+}
+
+.ritual-do {
+  color: #ffcc00;
+  font-size: 9px;
+  padding: 2px 8px;
+}
+
+.ritual-avoid {
+  color: #ff5555;
+  font-size: 9px;
+  padding: 2px 8px;
+}
+
+.portal-container.systema {
+  background-color: rgba(13, 6, 12, 0.71);
+  border: 2px solid #ffd700;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.portal-title.systema {
+  color: #ffd700;
+  font-size: 10px;
+  font-weight: bold;
+  margin: 2px 0;
+}
+
+.solar-image-container {
+  margin: 4px 0;
+  padding: 2px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.solar-info {
+  color: #ffd700;
+  font-size: 9px;
+  font-weight: bold;
+  margin: 3px 0;
+}
+
+.portal-container.zodiac {
+  background-color: rgba(13, 6, 12, 0.71);
+  border: 2px solid #4fc3f7;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.portal-title.zodiac {
+  color: #4fc3f7;
+  font-size: 10px;
+  font-weight: bold;
+  margin: 2px 0;
+}
+
+.zodiac-content {
+  margin: 4px 0;
+  padding: 4px 6px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.zodiac-text {
+  color: #c2c0c2;
+  font-size: 8px;
+  font-family: "VictorMono Nerd Font", monospace;
+}
+
+.portal-header {
+  color: #c4545a;
+  font-size: 10px;
+  margin: 2px 0;
+}
+
+.portal-header-dual {
+  color: #9b59b6;
+  font-size: 9px;
+  margin: 1px 0;
+}
+
+.portal-divider {
+  color: #c4545a;
+  font-size: 10px;
+  margin: 4px 0;
+}
+
+.portal-footer {
+  color: #c4545a;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.gpu-info {
+  color: #ff9f5a;
+  font-size: 9px;
+  font-weight: bold;
+  margin: 2px 0;
+}
+
+.top-processes {
+  color: #c2c0c2;
+  font-size: 7px;
+  font-family: "VictorMono Nerd Font", monospace;
+  padding: 0 4px;
+}
+
+.graph-container {
+  margin: 4px 0;
+  padding: 2px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+/* ── DAEMONIS WIDGET ───────────────────────────────────────────── */
+.daemonis-container {
+  background-color: rgba(13, 6, 12, 0.71);
+  border: 2px solid #c4545a;
+  border-radius: 4px;
+  padding: 4px;
+  color: #c2c0c2;
+  font-family: "VictorMono Nerd Font", monospace;
+  font-size: 6pt;
+}
+
+.daemonis-title {
+  color: #c4545a;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.daemonis-subtitle {
+  color: #9e7d9e;
+  font-size: 7px;
+}
+
+.daemonis-gpu {
+  color: #ff9f5a;
+  font-size: 9px;
+  font-weight: bold;
+  margin: 4px 0;
+}
+
+.daemonis-section {
+  color: #c4545a;
+  font-size: 8px;
+  font-weight: bold;
+  margin: 4px 0;
+}
+
+.daemonis-processes {
+  color: #c2c0c2;
+  font-size: 7px;
+  font-family: "VictorMono Nerd Font", monospace;
+  padding: 0 4px;
+}
+
+.daemonis-net-row { margin: 2px 0; }
+
+.daemonis-net-label {
+  color: #4b9fd5;
+  font-size: 8px;
+}
+
+.daemonis-net-total {
+  color: #c2c0c2;
+  font-size: 7px;
+}
+
+.daemonis-disk-row {
+  margin: 1px 0;
+}
+
+.daemonis-disk-mount {
+  color: #4b9fd5;
+  font-size: 7px;
+  min-width: 50px;
+}
+
+.daemonis-disk-mount-total {
+  color: #c2c0c2;
+  font-size: 7px;
+  min-width: 50px;
+}
+
+.daemonis-disk-val {
+  color: #c2c0c2;
+  font-size: 7px;
+  min-width: 90px;
+}
+
+.daemonis-disk-val-total {
+  color: #c2c0c2;
+  font-size: 7px;
+  min-width: 90px;
+}
+
+.daemonis-disk-bar {
+  color: #c98a60;
+  font-family: "VictorMono Nerd Font", monospace;
+  font-size: 7px;
+  min-width: 90px;
+}

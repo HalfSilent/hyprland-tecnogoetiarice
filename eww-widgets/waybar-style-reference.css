@@ -1,0 +1,428 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ◆ WAYBAR STYLE - TecnoGoetia Arcano Theme ◆
+   Cores: #0a0508 (fundo), #9b59b6 (violeta), #ff3333 (carmesim),
+          #ffcc00 (âmbar), #00ffff (ciano), #c2c0c2 (névoa)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+* {
+    font-family: "VictorMono Nerd Font", "JetBrainsMono Nerd Font", "Noto Sans Symbols", "Noto Sans Symbols 2", "Font Awesome 6 Free", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* JANELA PRINCIPAL */
+window#waybar {
+    background-color: rgba(10, 5, 8, 0.95);
+    color: #c2c0c2;
+    border-bottom: 2px solid #9b59b6;
+}
+
+window#waybar.hidden {
+    opacity: 0.1;
+}
+
+/* WORKSPACES PLANETÁRIOS - 7 Dias (hyprland/workspaces) */
+#workspaces button {
+    padding: 0 10px;
+    margin: 0 3px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #c2c0c2;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+#workspaces button:hover {
+    background: rgba(155, 89, 182, 0.25);
+    border: 1px solid rgba(155, 89, 182, 0.4);
+    box-shadow: 0 0 8px rgba(155, 89, 182, 0.3);
+}
+
+/* Workspace ativo - GLOW INTENSO */
+#workspaces button.active {
+    background: rgba(155, 89, 182, 0.35);
+    border: 1px solid rgba(155, 89, 182, 0.8);
+    border-bottom: 2px solid #9b59b6;
+    box-shadow: 
+        0 0 10px rgba(155, 89, 182, 0.6),
+        0 0 20px rgba(155, 89, 182, 0.4),
+        inset 0 0 10px rgba(155, 89, 182, 0.2);
+    text-shadow: 0 0 8px currentColor;
+}
+
+/* Focused state (algumas versões do waybar usam isso) */
+#workspaces button.focused {
+    background: rgba(155, 89, 182, 0.35);
+    border: 1px solid rgba(155, 89, 182, 0.8);
+    box-shadow: 
+        0 0 10px rgba(155, 89, 182, 0.6),
+        0 0 20px rgba(155, 89, 182, 0.4);
+    text-shadow: 0 0 8px currentColor;
+}
+
+#workspaces button.urgent {
+    background-color: rgba(235, 77, 75, 0.4);
+    border: 1px solid #eb4d4b;
+    box-shadow: 0 0 10px rgba(235, 77, 75, 0.5);
+}
+
+/* Cores planetárias por dia da semana com GLOW */
+#workspaces button:nth-child(1) { 
+    color: #ffcc00; 
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.4);
+} /* ☉ Sol - Domingo */
+#workspaces button:nth-child(2) { 
+    color: #c2c0c2; 
+    text-shadow: 0 0 5px rgba(194, 192, 194, 0.4);
+} /* ☽ Lua - Segunda */
+#workspaces button:nth-child(3) { 
+    color: #ff3333; 
+    text-shadow: 0 0 5px rgba(255, 51, 51, 0.4);
+} /* ♂ Marte - Terça */
+#workspaces button:nth-child(4) { 
+    color: #4fc3f7; 
+    text-shadow: 0 0 5px rgba(79, 195, 247, 0.4);
+} /* ☿ Mercúrio - Quarta */
+#workspaces button:nth-child(5) { 
+    color: #9b59b6; 
+    text-shadow: 0 0 5px rgba(155, 89, 182, 0.4);
+} /* ♃ Júpiter - Quinta */
+#workspaces button:nth-child(6) { 
+    color: #ff69b4; 
+    text-shadow: 0 0 5px rgba(255, 105, 180, 0.4);
+} /* ♀ Vênus - Sexta */
+#workspaces button:nth-child(7) { 
+    color: #9966cc; 
+    text-shadow: 0 0 5px rgba(153, 102, 204, 0.4);
+} /* ♄ Saturno - Sábado */
+
+/* Glow mais forte quando ativo */
+#workspaces button.active:nth-child(1) { text-shadow: 0 0 12px rgba(255, 204, 0, 0.9); }
+#workspaces button.active:nth-child(2) { text-shadow: 0 0 12px rgba(194, 192, 194, 0.9); }
+#workspaces button.active:nth-child(3) { text-shadow: 0 0 12px rgba(255, 51, 51, 0.9); }
+#workspaces button.active:nth-child(4) { text-shadow: 0 0 12px rgba(79, 195, 247, 0.9); }
+#workspaces button.active:nth-child(5) { text-shadow: 0 0 12px rgba(155, 89, 182, 0.9); }
+#workspaces button.active:nth-child(6) { text-shadow: 0 0 12px rgba(255, 105, 180, 0.9); }
+#workspaces button.active:nth-child(7) { text-shadow: 0 0 12px rgba(153, 102, 204, 0.9); }
+
+/* WORKSPACES CUSTOM (WS1-WS8) - legado */
+#custom-ws1, #custom-ws2, #custom-ws3, #custom-ws4,
+#custom-ws5, #custom-ws6, #custom-ws7, #custom-ws8 {
+    padding: 0 10px;
+    margin: 0 3px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+/* Sol - Âmbar */
+#custom-ws1 {
+    color: #ffcc00;
+}
+#custom-ws1:hover {
+    background: rgba(255, 204, 0, 0.2);
+    color: #ffd700;
+}
+
+/* Lua - Prata/Cinza */
+#custom-ws2 {
+    color: #c2c0c2;
+}
+#custom-ws2:hover {
+    background: rgba(194, 192, 194, 0.2);
+    color: #ffffff;
+}
+
+/* Marte - Vermelho */
+#custom-ws3 {
+    color: #ff3333;
+}
+#custom-ws3:hover {
+    background: rgba(255, 51, 51, 0.2);
+    color: #ff6b6b;
+}
+
+/* Mercúrio - Azul/Cinza */
+#custom-ws4 {
+    color: #4fc3f7;
+}
+#custom-ws4:hover {
+    background: rgba(79, 195, 247, 0.2);
+    color: #66ccff;
+}
+
+/* Júpiter - Roxo */
+#custom-ws5 {
+    color: #9b59b6;
+}
+#custom-ws5:hover {
+    background: rgba(155, 89, 182, 0.2);
+    color: #cc66ff;
+}
+
+/* Vênus - Verde/Rosa */
+#custom-ws6 {
+    color: #ff69b4;
+}
+#custom-ws6:hover {
+    background: rgba(255, 105, 180, 0.2);
+    color: #ff1493;
+}
+
+/* Saturno - Roxo escuro */
+#custom-ws7 {
+    color: #663399;
+}
+#custom-ws7:hover {
+    background: rgba(102, 51, 153, 0.2);
+    color: #9932cc;
+}
+
+/* Grimorium - Ciano */
+#custom-ws8 {
+    color: #00ffff;
+}
+#custom-ws8:hover {
+    background: rgba(0, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* TASKBAR */
+#taskbar {
+    background: transparent;
+    margin: 0 4px;
+}
+
+#taskbar button {
+    padding: 0 8px;
+    margin: 0 2px;
+    border-radius: 4px;
+}
+
+#taskbar button:hover {
+    background: rgba(155, 89, 182, 0.2);
+}
+
+#taskbar button.active {
+    background: rgba(155, 89, 182, 0.4);
+    border-bottom: 2px solid #9b59b6;
+}
+
+/* JANELA ATUAL */
+#window {
+    color: #c2c0c2;
+    padding: 0 12px;
+    margin: 0 4px;
+    font-weight: 500;
+}
+
+/* MÓDULOS GERAIS */
+#clock,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#battery,
+#tray,
+#custom-gpu,
+#custom-separator,
+#custom-power {
+    padding: 0 10px;
+    margin: 0 4px;
+    color: #c2c0c2;
+    background: transparent;
+    border-radius: 4px;
+}
+
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover {
+    background-color: rgba(155, 89, 182, 0.15);
+}
+
+/* RELÓGIO */
+#clock.date {
+    color: #ffcc00;
+    font-weight: 700;
+}
+
+#clock.time {
+    color: #00ffff;
+    font-weight: 700;
+}
+
+#custom-separator {
+    color: #9b59b6;
+    font-weight: 300;
+    padding: 0 4px;
+}
+
+/* CPU - AZUL */
+#cpu {
+    color: #4fc3f7;
+}
+
+#cpu.warning {
+    color: #ffcc00;
+}
+
+#cpu.critical {
+    color: #ff3333;
+}
+
+/* MEMÓRIA - VIOLETA */
+#memory {
+    color: #cc66ff;
+}
+
+#memory.warning {
+    color: #ffcc00;
+}
+
+#memory.critical {
+    color: #ff3333;
+}
+
+/* TEMPERATURA */
+#temperature {
+    color: #5dab89;
+}
+
+#temperature.critical {
+    color: #ff3333;
+}
+
+/* GPU */
+#custom-gpu {
+    color: #9e7d9e;
+}
+
+/* REDE - VERDE */
+#network {
+    color: #5dab89;
+}
+
+#network.disconnected {
+    color: #ff3333;
+}
+
+#network.linked {
+    color: #ffcc00;
+}
+
+/* ÁUDIO - CARMESIM */
+#pulseaudio {
+    color: #ff6b6b;
+}
+
+#pulseaudio.muted {
+    color: #666666;
+}
+
+/* BATERIA - CIANO */
+#battery {
+    color: #00ffff;
+}
+
+#battery.charging {
+    color: #00ff00;
+}
+
+#battery.plugged {
+    color: #5dab89;
+}
+
+#battery.warning {
+    color: #ffcc00;
+}
+
+#battery.critical {
+    color: #ff3333;
+}
+
+/* TRAY - Surge do botão de power */
+#tray {
+    background: transparent;
+    padding: 0 8px;
+    margin: 0 4px 0 -2px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(255, 51, 51, 0.3);
+}
+
+/* Conexão visual entre power e tray */
+#custom-power + #tray {
+    border-left: 1px solid rgba(155, 89, 182, 0.3);
+    padding-left: 12px;
+}
+
+/* LAUNCHER - INVOCARE */
+#custom-launcher {
+    color: #ffcc00;
+    font-size: 20px;
+    padding: 0 14px 0 10px;
+    margin-left: 4px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+}
+
+#custom-launcher:hover {
+    background-color: rgba(255, 204, 0, 0.2);
+    color: #ffd700;
+    border: 1px solid rgba(255, 204, 0, 0.5);
+    box-shadow: 0 0 12px rgba(255, 204, 0, 0.4);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+/* POWER - MENU DE ENERGIA */
+#custom-power {
+    color: #ff3333;
+    font-size: 18px;
+    padding: 0 14px;
+    margin-right: 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+#custom-power:hover {
+    background-color: rgba(255, 51, 51, 0.25);
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 51, 51, 0.5);
+    box-shadow: 0 0 8px rgba(255, 51, 51, 0.3);
+}
+
+/* TOOLTIP */
+tooltip {
+    background-color: #0a0508;
+    border: 1px solid #9b59b6;
+    border-radius: 4px;
+    color: #c2c0c2;
+}
+
+tooltip label {
+    color: #c2c0c2;
+}
+
+/* 🜏 Sicut superius sic inferius */

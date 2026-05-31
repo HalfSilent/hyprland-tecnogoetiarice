@@ -1,0 +1,76 @@
+;; TEMPORAL WIDGET v2.5 — Calendário, Clima, Hora Planetária e Rituais
+;; Posição: top-right absoluto | x=1180 y=60 (1920×1080)
+
+;; Polls de clima e hora
+(defpoll weather :interval "600s" "python3 ~/.config/eww/scripts/temporal-grimoire.py weather 2>/dev/null || echo '—'")
+(defpoll temp :interval "600s" "python3 ~/.config/eww/scripts/temporal-grimoire.py temp 2>/dev/null || echo '—'")
+(defpoll humidity :interval "600s" "python3 ~/.config/eww/scripts/temporal-grimoire.py humidity 2>/dev/null || echo '—'")
+(defpoll wind :interval "600s" "python3 ~/.config/eww/scripts/temporal-grimoire.py wind 2>/dev/null || echo '—'")
+(defpoll hour_now :interval "60s" "python3 ~/.config/eww/scripts/temporal-grimoire.py hour_now 2>/dev/null || echo '—'")
+(defpoll goetic_hour :interval "300s" "python3 ~/.config/eww/scripts/temporal-grimoire.py goetic_hour 2>/dev/null || echo '—'")
+
+;; Rituais
+(defpoll ritual_do :interval "300s" "python3 ~/.config/eww/scripts/temporal-grimoire.py ritual_do 2>/dev/null || echo '—'")
+(defpoll ritual_avoid :interval "300s" "python3 ~/.config/eww/scripts/temporal-grimoire.py ritual_avoid 2>/dev/null || echo '—'")
+
+;; Data por extenso em latim
+(defpoll data_extenso :interval "60s" "bash ~/.config/eww/scripts/latin-date.sh 2>/dev/null || echo '—'")
+
+(defwidget temporal []
+  (box
+    :orientation "vertical"
+    :class "portal-container temporal"
+    :space-evenly false
+
+    ;; Header
+    (box :orientation "horizontal" :class "temporal-header" :halign "center" "◆◆◆")
+    (label :class "temporal-title" :text "TEMPORARIS")
+    (label :class "temporal-subtitle" :text "GOETIA")
+    (box :orientation "horizontal" :class "temporal-header" :halign "center" "◆◆◆")
+
+    ;; DATA POR EXTENSO
+    (label :class "data-extenso" :text data_extenso)
+
+    (box :orientation "horizontal" :class "temporal-divider" :halign "center" "◆")
+
+    ;; Calendário
+    (box :orientation "vertical" :class "calendar-box" :vexpand false
+      (image :path "/tmp/goetia_calendar.png" :image-width 280 :image-height 120))
+
+    (box :orientation "horizontal" :class "temporal-divider" :halign "center" "◆")
+
+    ;; CLIMA DETALHADO
+    (label :class "section-title" :text "CLIMA ET CAELVM")
+    (label :class "weather-location" :text "◆ Salvador, Bahia ◆")
+    (box :orientation "horizontal" :class "weather-row" :halign "center" :spacing 10
+      (label :class "weather-temp-main" :text temp)
+      (label :class "weather-desc-icon" :text weather))
+    (label :class "weather-details" :text "${humidity}  ${wind}")
+
+    (box :orientation "horizontal" :class "temporal-divider" :halign "center" "◆")
+
+    ;; HORA PLANETÁRIA
+    (label :class "section-title" :text "HORAE PLANETARIAE")
+    (label :class "hour-now" :text hour_now)
+    (label :class "hour-label" :text "[hora vigente]")
+    (label :class "goetic-hour" :text "Goetia: ${goetic_hour}")
+
+    (box :orientation "horizontal" :class "temporal-divider" :halign "center" "◆")
+
+    ;; RITUAIS RECOMENDADOS
+    (label :class "section-title" :text "◆ RITVALE RECOMMENDATVM ◆")
+    (label :class "ritual-do" :text ritual_do)
+    (label :class "ritual-avoid" :text ritual_avoid)
+
+    (box :orientation "horizontal" :class "temporal-footer" :halign "center" "◆")))
+
+;; TOP-RIGHT — Coordenadas absolutas desde top-left
+(defwindow temporal-portal
+  :monitor 0
+  :geometry (geometry :x "1050px" :y "40px" :width "380px" :height "460px")
+  :anchor "top left"
+  :stacking "bg"
+  :focusable false
+  :namespace "eww"
+  :exclusive false
+  (temporal))

@@ -1,0 +1,82 @@
+;; SIGIL WIDGET v5.3 — Portal Goético Superior Esquerdo
+
+(defpoll net_up :interval "2s" "~/.config/eww/scripts/net-speed.sh wlp5s0 up")
+(defpoll net_down :interval "2s" "~/.config/eww/scripts/net-speed.sh wlp5s0 down")
+(defpoll disk_root :interval "30s" "df -h / | tail -1 | awk '{print $3 \"/\" $2}'")
+(defpoll disk_home :interval "30s" "df -h /home | tail -1 | awk '{print $3 \"/\" $2}'")
+(defpoll disk_dados :interval "30s" "df -h /dados 2>/dev/null | tail -1 | awk '{print $3 \"/\" $2}' || echo '—'")
+
+;; Top processos + GPU
+(defpoll top_cpu :interval "5s" "bash ~/.config/eww/scripts/top-processes.sh cpu 2>/dev/null || echo '—'")
+(defpoll top_mem :interval "5s" "bash ~/.config/eww/scripts/top-processes.sh mem 2>/dev/null || echo '—'")
+(defpoll gpu_info :interval "5s" "bash ~/.config/eww/scripts/top-processes.sh gpu 2>/dev/null || echo '—'")
+
+(defwidget sigil []
+  (box
+    :orientation "vertical"
+    :class "portal-container"
+    :space-evenly false
+
+    (box :orientation "horizontal" :class "portal-header" :halign "center" "◆")
+    (label :class "portal-title" :text "INTERFACIES DAEMONIS v5.3")
+    (box :orientation "horizontal" :class "portal-subtitle" :halign "center"
+         "[ SYS:ONLINE ]  [ SIGIL:BOUND ]  [ DAEMON:ACTIVE ]")
+    (box :orientation "horizontal" :class "portal-header" :halign "center" "◆")
+
+    (box :orientation "vertical" :class "sigil-image-container" :vexpand true
+      (image :path "/tmp/goetia_sigil_render.png" :image-width 440 :image-height 550))
+
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+
+    ;; NET + DISCO (lado a lado)
+    (box :orientation "horizontal" :class "info-section" :space-evenly true
+
+      (box :orientation "vertical" :class "net-column" :space-evenly false
+        (label :class "section-title" :text "◆ NET — RETIS ◆")
+        (box :orientation "horizontal" :class "net-row"
+          (label :class "net-icon up" :text "↑")
+          (label :class "net-value" :text net_up))
+        (box :orientation "horizontal" :class "net-row"
+          (label :class "net-icon down" :text "↓")
+          (label :class "net-value" :text net_down)))
+
+      (box :orientation "vertical" :class "disk-column" :space-evenly false
+        (label :class "section-title" :text "◆ DISCI ET PARTITIO ◆")
+        (box :orientation "horizontal" :class "disk-row"
+          (label :class "disk-label" :text "/")
+          (label :class "disk-value" :text disk_root))
+        (box :orientation "horizontal" :class "disk-row"
+          (label :class "disk-label" :text "/home")
+          (label :class "disk-value" :text disk_home))
+        (box :orientation "horizontal" :class "disk-row"
+          (label :class "disk-label" :text "/dados")
+          (label :class "disk-value" :text disk_dados))))
+
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+
+    ;; GPU Info
+    (label :class "gpu-info" :text gpu_info)
+
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+
+    ;; TOP 5 PROCESSOS CPU
+    (label :class "section-title" :text "◆ PROCESSVS — CPU ◆")
+    (label :class "top-processes" :text top_cpu)
+
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+
+    ;; TOP 5 PROCESSOS MEM
+    (label :class "section-title" :text "◆ PROCESSVS — MEM ◆")
+    (label :class "top-processes" :text top_mem)
+
+    (box :orientation "horizontal" :class "portal-footer" :halign "center" "◆")))
+
+;; TOP-LEFT: Ancorado à esquerda e topo
+(defwindow sigil-portal
+  :monitor 0
+  :geometry (geometry :x "16px" :y "60px" :width "840px" :height "800px")
+  :anchor "left top"
+  :stacking "bg"
+  :focusable false
+  :exclusive false
+  (sigil))

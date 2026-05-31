@@ -1,0 +1,8 @@
+;; ═══════════════════════════════════════════════════════════════════════════
+;; ◆ EWW TECNO-GOETIA — Widgets Arcanos v6.0 ◆
+;; ═══════════════════════════════════════════════════════════════════════════
+
+;; Sigil (top-left) — mantém goetia.yuck funcional existente
+(include "widgets/daemonis.yuck")
+
+;; Novos portais

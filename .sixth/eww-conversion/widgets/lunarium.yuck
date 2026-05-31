@@ -1,0 +1,70 @@
+;; LUNARIUM WIDGET — Grimório Lunar Esotérico
+
+(defpoll moon_phase :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py phase_name 2>/dev/null || echo '—'")
+(defpoll moon_age :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py age 2>/dev/null || echo '—'")
+(defpoll moon_illum :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py illum 2>/dev/null || echo '—'")
+(defpoll moon_demon :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py demon 2>/dev/null || echo '—'")
+(defpoll moon_rank :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py rank 2>/dev/null || echo '—'")
+(defpoll moon_power :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py power 2>/dev/null || echo '—'")
+(defpoll moon_deities :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py deities 2>/dev/null || echo '—'")
+(defpoll moon_element :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py element 2>/dev/null || echo '—'")
+(defpoll moon_metal :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py metal 2>/dev/null || echo '—'")
+(defpoll moon_crystals :interval "300s" "python3 ~/.config/conky/scripts/lunar-grimoire.py crystals 2>/dev/null || echo '—'")
+
+(defwidget lunarium []
+  (box
+    :orientation "vertical"
+    :class "portal-container lunarium"
+    :space-evenly false
+    
+    ;; Header duplo
+    (box :orientation "horizontal" :class "portal-header-dual" :halign "center" "◆◆◆")
+    (label :class "portal-title lunarium" :text "LUNARIVM")
+    (label :class "portal-subtitle lunarium" :text "GOETIA")
+    (box :orientation "horizontal" :class "portal-header-dual" :halign "center" "◆◆◆")
+    
+    ;; Imagem da Lua
+    (box :orientation "vertical" :class "moon-image-container" :vexpand false
+      (image :path "/tmp/goetia_lunarium.png" :image-width 140 :image-height 140))
+    
+    ;; Info Lunar
+    (label :class "moon-phase" :text moon_phase)
+    (label :class "moon-age" :text "${moon_age} dies")
+    (label :class "moon-illum" :text "${moon_illum}%")
+    
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+    
+    ;; Espírito
+    (label :class "section-title" :text "◆ ESPIRITVS ◆")
+    (label :class "moon-demon" :text moon_demon)
+    (label :class "moon-rank" :text moon_rank)
+    (label :class "moon-power" :text moon_power)
+    
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+    
+    ;; Divindades
+    (label :class "section-title" :text "◆ DEIDADES ◆")
+    (label :class "moon-deities" :text moon_deities)
+    
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+    
+    ;; Elemento
+    (label :class "section-title" :text "◆ ELEMENTVM ◆")
+    (label :class "moon-element" :text moon_element)
+    (label :class "moon-metal" :text "Metal: ${moon_metal}")
+    
+    (box :orientation "horizontal" :class "portal-divider" :halign "center" "◆")
+    
+    ;; Cristais
+    (label :class "section-title" :text "◆ CRYSTALLI ◆")
+    (label :class "moon-crystals" :text moon_crystals)
+    
+    (box :orientation "horizontal" :class "portal-footer" :halign "center" "◆")))
+
+(defwindow lunarium-portal
+  :monitor 0
+  :geometry (geometry :x "-16px" :y "60px" :width "280px" :height "420px")
+  :stacking "bg"
+  :focusable false
+  :exclusive false
+  (lunarium))

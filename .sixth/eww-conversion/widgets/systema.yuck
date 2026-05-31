@@ -1,0 +1,27 @@
+;; SYSTEMA WIDGET — Systema Solare
+
+(defwidget systema []
+  (box
+    :orientation "vertical"
+    :class "portal-container systema"
+    :space-evenly false
+    
+    ;; Header
+    (box :orientation "horizontal" :class "portal-header" :halign "center" "◆")
+    (label :class "portal-title systema" :text "SYSTEMA SOLARE")
+    (box :orientation "horizontal" :class "portal-header" :halign "center" "◆")
+    
+    ;; Imagem do Sistema Solar
+    (box :orientation "vertical" :class "solar-image-container" :vexpand true
+      (image :path "/tmp/goetia_solar.png" :image-width 600 :image-height 300))
+    
+    ;; Footer
+    (box :orientation "horizontal" :class "portal-footer" :halign "center" "◆")))
+
+(defwindow systema-portal
+  :monitor 0
+  :geometry (geometry :x "-16px" :y "-16px" :width "640px" :height "350px")
+  :stacking "bg"
+  :focusable false
+  :exclusive false
+  (systema))

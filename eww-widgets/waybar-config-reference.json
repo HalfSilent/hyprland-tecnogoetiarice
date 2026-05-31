@@ -1,0 +1,132 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 6,
+    "margin-top": 8,
+    "margin-left": 12,
+    "margin-right": 12,
+    
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces",
+        "custom/workspace-separator"
+    ],
+    
+    "modules-center": [
+        "clock#date",
+        "custom/separator",
+        "clock#time"
+    ],
+    
+    "modules-right": [
+        "custom/gpu",
+        "cpu",
+        "memory",
+        "temperature",
+        "network",
+        "pulseaudio",
+        "battery",
+        "custom/power"
+    ],
+    
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "solis": "☉",
+            "lunae": "☽",
+            "martis": "♂",
+            "mercurii": "☿",
+            "iovis": "♃",
+            "veneris": "♀",
+            "saturni": "♄",
+            "grimoire": "⛧",
+            "1": "☉",
+            "2": "☽",
+            "3": "♂",
+            "4": "☿",
+            "5": "♃",
+            "6": "♀",
+            "7": "♄",
+            "8": "⛧",
+            "default": "",
+            "active": "◆",
+            "urgent": "🔥"
+        },
+        "tooltip-format": "{name}",
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "all-outputs": true,
+        "show-special": false
+    },
+    
+    "clock#date": {
+        "format": "⛧ {:%a %d/%m}",
+        "tooltip-format": "{:%A, %d de %B de %Y}"
+    },
+    
+    "clock#time": {
+        "format": "{:%H:%M:%S}",
+        "interval": 1
+    },
+    
+    "custom/separator": {
+        "format": "│",
+        "interval": "once"
+    },
+    
+    "custom/workspace-separator": {
+        "format": "│",
+        "interval": "once",
+        "tooltip": false
+    },
+    
+    "custom/launcher": {
+        "format": "✦",
+        "on-click": "fuzzel"
+    },
+    
+    "cpu": {
+        "format": "☿ {usage}%"
+    },
+    
+    "memory": {
+        "format": "☾ {used:0.1f}G"
+    },
+    
+    "temperature": {
+        "format": "🌡️ {temperatureC}°C"
+    },
+    
+    "network": {
+        "format": "{icon}",
+        "format-icons": {
+            "wifi": "📶",
+            "ethernet": "🔌",
+            "disconnected": "❌"
+        }
+    },
+    
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-icons": {
+            "default": ["🔈", "🔉", "🔊"]
+        }
+    },
+    
+    "battery": {
+        "format": "{icon} {capacity}%",
+        "format-icons": ["🪫", "🪫", "🔋", "🔋", "🔋", "🔋", "🔋", "🔋"]
+    },
+    
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "goetia-power-menu.sh"
+    },
+    
+    "custom/gpu": {
+        "format": "🎮 {}%",
+        "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null || echo 'N/A'",
+        "interval": 2
+    }
+}

@@ -1,0 +1,249 @@
+{
+    // ═══════════════════════════════════════════════════════════════════════
+    // ◆ FASTFETCH - Vislumbre do Vazio ◆
+    // Tecno-Goetia Edition | Lovecraftian System Info
+    // ═══════════════════════════════════════════════════════════════════════
+
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // APARÊNCIA GERAL
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    
+    // Logo: ASCII art lovecraftiano
+    // Opções: Cthulhu, Elder Sign, Necronomicon, ou arquivo custom
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/ascii/cthulhu.txt",
+        "color": {
+            "1": "cyan",      // Contorno principal
+            "2": "yellow"     // Destaques/olhos
+        },
+        "padding": {
+            "top": 2,
+            "left": 4
+        }
+    },
+
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // CORES DO SISTEMA (sincronizado com Tecno-Goetia)
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    
+    // Cores disponíveis: black, red, green, yellow, blue, magenta, cyan, white
+    //                      bright_* variants, custom hex (#RRGGBB)
+    
+    // Chaves do tema:
+    // - key: Rótulos (OS:, Host:, etc)
+    // - title: Título do host/usuário
+    // - separator: Separador
+    // - output: Valores das informações
+
+    "display": {
+        "color": {
+            "keys": "magenta",        // #9b59b6 - Violeta arcana
+            "title": "yellow",        // #ffcc00 - Âmbar do grimório
+            "separator": "red",       // #ff3333 - Carmesim ritual
+            "output": "white"         // #c2c0c2 - Névoa
+        },
+        "separator": " ⛧ ",           // Separador entre key e value
+        "keyWidth": 12               // Largura alinhada das chaves
+    },
+
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // MÓDULOS - Informações do Sistema
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    
+    "modules": [
+        // Título com citação lovecraftiana
+        {
+            "type": "custom",
+            "format": "\\e[35m┌──────────────────────────────────────────────┐\\e[0m"
+        },
+        {
+            "type": "custom",
+            "format": "\\e[35m│\\e[33m  \"The most merciful thing in the world...\"  \\e[35m│\\e[0m"
+        },
+        {
+            "type": "custom",
+            "format": "\\e[35m│\\e[33m       \\e[3m— H.P. Lovecraft, 1926\\e[0m\\e[35m              │\\e[0m"
+        },
+        {
+            "type": "custom",
+            "format": "\\e[35m└──────────────────────────────────────────────┘\\e[0m"
+        },
+        
+        // Linha em branco
+        {
+            "type": "custom",
+            "format": " "
+        },
+
+        // Título do sistema
+        {
+            "type": "title",
+            "key": "⛧ INVOCATOR",
+            "keyColor": "yellow",
+            "format": "{user-name}@{host-name}"
+        },
+
+        // Separador decorativo
+        {
+            "type": "custom",
+            "format": "\\e[35m────────────────────────────────────────────────\\e[0m"
+        },
+
+        // Sistema Operacional
+        {
+            "type": "os",
+            "key": "📜 OS",
+            "keyColor": "magenta",
+            "format": "{3} ({12})"
+        },
+
+        // Kernel
+        {
+            "type": "kernel",
+            "key": "⚙️  Kernel",
+            "keyColor": "magenta"
+        },
+
+        // Uptime (tempo de vigília)
+        {
+            "type": "uptime",
+            "key": "⏳ Vigília",
+            "keyColor": "magenta"
+        },
+
+        // Shell
+        {
+            "type": "shell",
+            "key": "🐚 Shell",
+            "keyColor": "magenta",
+            "format": "{3}"
+        },
+
+        // Window Manager
+        {
+            "type": "wm",
+            "key": "🌌 Dimensão",
+            "keyColor": "magenta",
+            "format": "{2} ({3})"
+        },
+
+        // Terminal
+        {
+            "type": "terminal",
+            "key": "🕯️  Terminal",
+            "keyColor": "magenta",
+            "format": "{5}"
+        },
+
+        // Tema (GTK)
+        {
+            "type": "theme",
+            "key": "🎨 Tema",
+            "keyColor": "magenta"
+        },
+
+        // Ícones
+        {
+            "type": "icons",
+            "key": "🗃️  Ícones",
+            "keyColor": "magenta"
+        },
+
+        // Cursor
+        {
+            "type": "cursor",
+            "key": "👆 Cursor",
+            "keyColor": "magenta"
+        },
+
+        // Separador
+        {
+            "type": "custom",
+            "format": "\\e[35m────────────────────────────────────────────────\\e[0m"
+        },
+
+        // CPU
+        {
+            "type": "cpu",
+            "key": "🧠 CPU",
+            "keyColor": "cyan",
+            "format": "{1} ({3}) @ {7}"
+        },
+
+        // GPU
+        {
+            "type": "gpu",
+            "key": "🎮 GPU",
+            "keyColor": "cyan",
+            "format": "{1} {2}",
+            "hideType": "integrated"
+        },
+
+        // Memória
+        {
+            "type": "memory",
+            "key": "☾ Memória",
+            "keyColor": "cyan",
+            "format": "{1} / {2} ({3})"
+        },
+
+        // Disco
+        {
+            "type": "disk",
+            "key": "💾 Grimório",
+            "keyColor": "cyan",
+            "folders": "/home",
+            "format": "{1} / {2} ({3})"
+        },
+
+        // Bateria (se houver)
+        {
+            "type": "battery",
+            "key": "🔮 Essência",
+            "keyColor": "cyan",
+            "format": "{4}% ({5})"
+        },
+
+        // Separador
+        {
+            "type": "custom",
+            "format": "\\e[35m────────────────────────────────────────────────\\e[0m"
+        },
+
+        // Resolução
+        {
+            "type": "display",
+            "key": "🖥️  Vislumbre",
+            "keyColor": "green",
+            "compactType": "original"
+        },
+
+        // Locale
+        {
+            "type": "locale",
+            "key": "🌍 Língua",
+            "keyColor": "green"
+        },
+
+        // Linha final
+        {
+            "type": "custom",
+            "format": " "
+        },
+
+        // Citação aleatória do Necronomicon
+        {
+            "type": "custom",
+            "key": "\\e[31m⚠️  AVISO",
+            "format": "\\e[3m\\e[90mO uso prolongado deste sistema pode causar \\e[0m\\e[31mMADNESS"
+        },
+
+        // Linha decorativa final
+        {
+            "type": "custom",
+            "format": "\\e[35m⛧ \\e[33mPh'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagen \\e[35m⛧\\e[0m"
+        }
+    ]
+}

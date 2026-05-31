@@ -1,0 +1,25 @@
+{
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "waybar_height": 44
+  },
+  "widgets": {
+    "systema": {
+      "name": "Systema Solare",
+      "width": 624,
+      "height": 325,
+      "x": 1296,
+      "y": 755,
+      "color": "#9b59b6"
+    },
+    "temporal": {
+      "name": "Temporalis",
+      "width": 400,
+      "height": 400,
+      "x": 1296,
+      "y": 2,
+      "color": "#cc66ff"
+    }
+  }
+}

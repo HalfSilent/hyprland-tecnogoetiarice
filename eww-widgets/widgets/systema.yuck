@@ -1,0 +1,39 @@
+;; SYSTEMA WIDGET v2.0 — Sistema Solar em Tempo Real
+;; Posição: bottom-right absoluto | x=1304 y=704 (1920×1080)
+
+(defpoll solar_info :interval "300s" "bash ~/.config/eww/scripts/solar-info.sh 2>/dev/null || echo '—'")
+
+(defwidget systema []
+  (box
+    :orientation "vertical"
+    :class "portal-container systema"
+    :space-evenly false
+
+    ;; Header
+    (box :orientation "horizontal" :class "portal-header" :halign "center" "◆")
+    (label :class "portal-title systema" :text "◆  SYSTEMA SOLARE  ◆")
+    (box :orientation "horizontal" :class "portal-header" :halign "center" "◆")
+
+    ;; Imagem do Sistema Solar
+    (box :orientation "vertical" :class "solar-image-container" :vexpand true
+      (image
+        :path "/tmp/goetia_solar.png"
+        :image-width 360
+        :image-height 160))
+
+    ;; Info Solar
+    (label :class "solar-info" :text solar_info)
+
+    ;; Footer
+    (box :orientation "horizontal" :class "portal-footer" :halign "center" "◆")))
+
+;; BOTTOM-RIGHT: Coordenadas absolutas desde top-left
+(defwindow systema-portal
+  :monitor 0
+  :geometry (geometry :x "1200px" :y "580px" :width "420px" :height "240px")
+  :anchor "top left"
+  :stacking "bg"
+  :focusable false
+  :namespace "eww"
+  :exclusive false
+  (systema))

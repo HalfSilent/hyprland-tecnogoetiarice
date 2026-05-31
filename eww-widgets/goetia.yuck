@@ -1,0 +1,65 @@
+(defpoll sigil-img :interval "10s" "~/.config/eww/scripts/sigil-update.sh")
+(defpoll net-data :interval "2s" :initial '{"up_speed":"0B","down_speed":"0B","up_total":"0B","down_total":"0B"}' "~/.config/eww/scripts/net-wlp5s0.sh")
+(defpoll disk-data :interval "10s" :initial '{"root_used":"—","root_size":"—","root_perc":0,"root_bar":"","home_used":"—","home_size":"—","home_perc":0,"home_bar":"","dados_used":"—","dados_size":"—","dados_perc":0,"dados_bar":"","total_used":"—","total_size":"—"}' "~/.config/eww/scripts/disk-usage.sh")
+(defpoll gpu_info :interval "5s" "bash ~/.config/eww/scripts/top-processes.sh gpu 2>/dev/null || echo '—'")
+
+
+(defwidget goetia-widget []
+  (box
+    :class "goetia-container"
+    :orientation "v"
+    :space-evenly false
+    
+    (label :class "title-main" :halign "center" :text "◆  INTERFACIES DAEMONIS  ◆")
+    (label :class "title-sub" :halign "center" :text "[ SIGIL:BOUND ]")
+    
+    ;; SIGIL
+    (box :class "sigil-wrap" :orientation "h" :halign "center" :space-evenly false
+      (image :path "${sigil-img}" :image-width 200 :image-height 260)
+    )
+    
+    ;; NET / DISK em colunas verticais
+    (box
+      :class "body-box"
+      :orientation "h"
+      :space-evenly false
+      :halign "center"
+      
+      (box :class "info-panel" :orientation "v" :space-evenly false
+        (label :class "sec-title" :text "◆ NET ◆")
+        (box :class "data-row" :orientation "h" :space-evenly false
+          (label :class "arrow-up" :text "↑") (label :class "net-val" :text "${net-data.up_speed}"))
+        (box :class "data-row" :orientation "h" :space-evenly false
+          (label :class "arrow-down" :text "↓") (label :class "net-val" :text "${net-data.down_speed}"))
+        (box :class "data-row" :orientation "h" :space-evenly false
+          (label :class "arrow-up-total" :text "↑") (label :class "net-val-total" :text "${net-data.up_total}"))
+        (box :class "data-row" :orientation "h" :space-evenly false
+          (label :class "arrow-down-total" :text "↓") (label :class "net-val-total" :text "${net-data.down_total}"))
+      )
+      
+      (box :width 16)
+      
+      (box :class "info-panel" :orientation "v" :space-evenly false
+        (label :class "sec-title" :text "◆ DISK ◆")
+        (box :class "data-row" :orientation "h" :space-evenly false
+          (label :class "disk-mount" :text "/") (label :class "disk-val" :text "${disk-data.root_used}"))
+        (box :class "data-row" :orientation "h" :space-evenly false
+          (label :class "disk-mount" :text "/home") (label :class "disk-val" :text "${disk-data.home_used}"))
+        (box :class "data-row" :orientation "h" :space-evenly false
+          (label :class "disk-mount" :text "/dados") (label :class "disk-val" :text "${disk-data.dados_used}"))
+      )
+    )
+
+    (label :class "gpu-info" :halign "center" :text gpu_info)
+  )
+)
+
+(defwindow sigil-portal
+  :monitor 0
+  :geometry (geometry :x "10px" :y "40px" :width "400px" :height "520px" :anchor "top left")
+  :stacking "bg"
+  :exclusive false
+  :focusable false
+  :namespace "eww"
+  (goetia-widget)
+)
